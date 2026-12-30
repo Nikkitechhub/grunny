@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Granny 3D - Horror Escape</title>
+    <link rel="stylesheet" href="./style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+<body>
+
+    <div id="loadingScreen" class="screen">
+        <h1>GRANNY 3D</h1>
+        <p id="loadingText">Loading haunted house...</p>
+        <div class="loading-track">
+            <div id="loadingProgress"></div>
+        </div>
+    </div>
+
+    <main id="mainMenu" class="screen hidden">
+        <div class="menu-panel">
+            <h1>GRANNY <span>3D</span></h1>
+            <p class="subtitle">ESCAPE THE HAUNTED HOUSE</p>
+
+            <button id="playButton">NEW GAME</button>
+            <button id="continueButton">CONTINUE</button>
+            <button id="settingsButton">SETTINGS</button>
+            <button id="creditsButton">CREDITS</button>
+
+            <div class="difficulty-row">
+                <button class="difficulty active" data-difficulty="easy">EASY</button>
+                <button class="difficulty" data-difficulty="normal">NORMAL</button>
+                <button class="difficulty" data-difficulty="hard">HARD</button>
+            </div>
+        </div>
+    </main>
+
+    <section id="gameScreen" class="hidden">
+        <div id="gameContainer"></div>
+
+        <div id="hud">
+            <div class="status-panel">
+                <div>HEALTH</div>
+                <div class="bar"><div id="healthBar"></div></div>
+                <div>STAMINA</div>
+                <div class="bar"><div id="staminaBar"></div></div>
+            </div>
+
+            <div id="objectiveText">Find the house key</div>
+            <div id="inventorySlots"></div>
+            <div id="interactionMessage" class="hidden"></div>
+
+            <button id="pauseButton">Ⅱ</button>
+            <div id="crosshair">+</div>
+        </div>
+
+        <div id="mobileControls" class="hidden">
+            <div class="movement-pad">
+                <button data-control="forward">▲</button>
+                <div class="movement-row">
+                    <button data-control="left">◀</button>
+                    <button data-control="backward">▼</button>
+                    <button data-control="right">▶</button>
+                </div>
+            </div>
+
+            <div class="mobile-actions">
+                <button id="mobileInteract">INTERACT</button>
+                <button id="mobileSprint">SPRINT</button>
+                <button id="mobileFlashlight">LIGHT</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="pauseScreen" class="screen hidden">
+        <div class="menu-panel">
+            <h1>PAUSED</h1>
+            <button id="resumeButton">RESUME</button>
+            <button id="restartButton">RESTART</button>
+            <button id="mainMenuButton">MAIN MENU</button>
+        </div>
+    </section>
+
+    <section id="settingsScreen" class="screen hidden">
+        <div class="menu-panel">
+            <h1>SETTINGS</h1>
+            <label>Volume <input id="volumeSlider" type="range" min="0" max="100" value="35"></label>
+            <label>Mouse Sensitivity <input id="sensitivitySlider" type="range" min="1" max="10" value="2"></label>
+            <button id="closeSettingsButton">CLOSE</button>
+        </div>
+    </section>
+
+    <section id="creditsScreen" class="screen hidden">
+        <div class="menu-panel">
+            <h1>CREDITS</h1>
+            <p>Granny 3D Horror Escape</p>
+            <p>Created with Three.js</p>
+            <button id="closeCreditsButton">CLOSE</button>
+        </div>
+    </section>
+
+    <section id="gameOverScreen" class="screen hidden">
+        <div class="menu-panel">
+            <h1>GAME OVER</h1>
+            <p>You were caught!</p>
+            <button id="tryAgainButton">TRY AGAIN</button>
+            <button id="gameOverMenuButton">MAIN MENU</button>
+        </div>
+    </section>
+
+    <section id="winScreen" class="screen hidden">
+        <div class="menu-panel">
+            <h1>YOU ESCAPED!</h1>
+            <p>You found the way out.</p>
+            <button id="winMenuButton">MAIN MENU</button>
+        </div>
+    </section>
+
+    <script type="module" src="./game.js"></script>
+</body>
+</html>
