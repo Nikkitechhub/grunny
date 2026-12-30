@@ -1,0 +1,308 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #080706;
+    color: white;
+    font-family: Arial, sans-serif;
+    touch-action: none;
+}
+
+button {
+    border: 1px solid #80634c;
+    background: #241b17;
+    color: white;
+    padding: 13px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+button:active {
+    background: #70432e;
+    transform: scale(0.97);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle, #33251c 0%, #100d0b 65%, #050505 100%);
+}
+
+.menu-panel {
+    width: min(90%, 420px);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+    background: rgba(10, 8, 7, 0.92);
+    border: 1px solid #694a39;
+    box-shadow: 0 0 40px #000;
+}
+
+.menu-panel h1 {
+    font-size: clamp(35px, 8vw, 58px);
+    color: #c7b4a4;
+    letter-spacing: 5px;
+}
+
+.menu-panel h1 span {
+    color: #9b2828;
+}
+
+.subtitle {
+    color: #a68d7c;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.difficulty-row {
+    display: flex;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.difficulty-row button {
+    flex: 1;
+    padding: 10px 4px;
+    font-size: 11px;
+}
+
+.difficulty.active {
+    background: #87352a;
+}
+
+#gameScreen {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+}
+
+#gameContainer {
+    position: absolute;
+    inset: 0;
+}
+
+#gameContainer canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#hud button {
+    pointer-events: auto;
+}
+
+.status-panel {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 155px;
+    font-size: 11px;
+    text-shadow: 1px 1px 3px black;
+}
+
+.bar {
+    width: 100%;
+    height: 9px;
+    background: #292929;
+    margin: 5px 0 12px;
+    border: 1px solid #777;
+}
+
+#healthBar, #staminaBar {
+    height: 100%;
+    width: 100%;
+    transition: width 0.15s;
+}
+
+#healthBar {
+    background: #b32e2e;
+}
+
+#staminaBar {
+    background: #b6a342;
+}
+
+#objectiveText {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0009;
+    padding: 10px 16px;
+    font-size: 13px;
+    text-align: center;
+}
+
+#inventorySlots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.inventory-slot {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #17130fdd;
+    border: 1px solid #9a8066;
+    font-size: 20px;
+}
+
+#interactionMessage {
+    position: absolute;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #000c;
+    padding: 12px 20px;
+    text-align: center;
+    font-size: 13px;
+    max-width: 90%;
+}
+
+#pauseButton {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    padding: 10px 17px;
+    font-size: 20px;
+}
+
+#crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 22px;
+    color: #fff9;
+}
+
+#mobileControls {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#mobileControls button {
+    pointer-events: auto;
+    user-select: none;
+    touch-action: none;
+    background: #17130fb9;
+    border: 1px solid #b69a7b;
+    border-radius: 12px;
+    min-width: 48px;
+    min-height: 48px;
+}
+
+.movement-pad {
+    position: absolute;
+    bottom: 75px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.movement-row {
+    display: flex;
+    gap: 5px;
+}
+
+.mobile-actions {
+    position: absolute;
+    right: 18px;
+    bottom: 85px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.mobile-actions button {
+    font-size: 11px;
+}
+
+#loadingScreen {
+    z-index: 50;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#loadingScreen h1 {
+    letter-spacing: 6px;
+    color: #bba28f;
+}
+
+.loading-track {
+    width: min(75%, 300px);
+    height: 8px;
+    background: #333;
+}
+
+#loadingProgress {
+    height: 100%;
+    width: 0;
+    background: #a33b2d;
+}
+
+#settingsScreen label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+    font-size: 13px;
+}
+
+#settingsScreen input {
+    width: 100%;
+}
+
+@media (pointer: coarse) {
+    #crosshair {
+        display: none;
+    }
+
+    #mobileControls {
+        display: block;
+    }
+
+    #objectiveText {
+        top: 70px;
+        font-size: 11px;
+    }
+
+    .status-panel {
+        top: 12px;
+        left: 12px;
+    }
+}
